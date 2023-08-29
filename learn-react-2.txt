@@ -3,7 +3,6 @@ Here, we will be using Function based Components.i.e we will use render function
 
 render method: live cycle method - converts jsx into html and renders the html on screen
 
-
 rce - command for react class based component
 rcep - command for react class based component with Proptype
 
@@ -46,5 +45,20 @@ description={element.description.slice(0,82)}
 
 Ctrl+Shift+R = Clear caches and reloads website
 
+ComponentDidMount = Lifecycle method - Runs after the render method runs.
 
+  async componentDidMount() {
+    console.log("component did mount")
+    let url = "https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=b74ffe5c1ef64231bed70f99c83bb722";
+    let data = await fetch(url);
+    let parsedData = await data.json();
+    console.log(parsedData);
+    this.setState({articles: parsedData.articles});
+  }
 
+NEWS API - api key
+b74ffe5c1ef64231bed70f99c83bb722
+BBC Top headlines: https://newsapi.org/v2/top-headlines?sources=bbc-news&apiKey=b74ffe5c1ef64231bed70f99c83bb722
+for specific search (dead) : https://newsapi.org/v2/top-headlines?sources=bbc-news&apiKey=b74ffe5c1ef64231bed70f99c83bb722&q=dead
+Top Business Headlines in US: 
+https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=b74ffe5c1ef64231bed70f99c83bb722
