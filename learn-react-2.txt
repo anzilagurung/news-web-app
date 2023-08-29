@@ -28,13 +28,21 @@ For constructor, super is a must:
     }
 We can set the state like above. Props are read-only, cannot be changed like state.
 {this.state.articles.map((element) => {console.log(element)})} This returns the info of the state's element.
-In this case, element is the articles from which we can access the title,description,etc. i.e. element.title will give you news title.
+In this case, element is the articles from which we can access each article's title,description,etc. i.e. element.title will give you news title.
 Map function as always is for iterating items from something. In this case, we are iterating news details from this.state.articles.
 
 Such console message may arise: Each child in a list should have a unique "key" prop.
 So we set up something that differentiates all the items. For this case, we chose url.
 key = {element.url}
+Placing the unique key in:
+<div className="col-md-4" key={element.url}>
 
+<a href={newsUrl} target="_blank" className="btn btn-sm btn-primary">Read More</a>
+target blank lets the link open be opened in a new tab.
+btn-sm means button small
+
+If we want to display a specific length of text, we can use slice(i,j)
+description={element.description.slice(0,82)}
 
 Ctrl+Shift+R = Clear caches and reloads website
 
